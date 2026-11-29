@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1e8">
+    <meta name="description" content="A shared word-meaning survey with live responses.">
+    <title>Word Commons</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Word Commons home">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>Word Commons</span>
+        </a>
+        <span class="live-indicator">Shared survey</span>
+      </header>
+
+      <section class="intro">
+        <h1 id="page-title">Word Commons</h1>
+        <p id="page-description" class="intro-copy">Share what a word means to you and see what others say.</p>
+      </section>
+
+      <section class="word-card" aria-labelledby="word-label">
+        <div class="word-card-top">
+          <span class="eyebrow">The word we’re exploring</span>
+          <span class="response-count" id="response-count"></span>
+        </div>
+        <h2 id="word-label">Loading…</h2>
+        <p id="word-prompt" class="word-prompt"></p>
+      </section>
+
+      <section class="contribute-card" aria-labelledby="contribute-heading">
+        <div class="section-heading">
+          <h2 id="contribute-heading">Your response</h2>
+          <span class="response-status" id="response-status" role="status">Connecting…</span>
+        </div>
+        <div id="saved-answer" hidden>
+          <p id="saved-text" class="saved-text"></p>
+          <div class="response-actions">
+            <button class="action-button" id="edit-button" type="button">Edit</button>
+            <button class="action-button delete-button" id="delete-button" type="button">Delete my response</button>
+          </div>
+        </div>
+        <form id="answer-form">
+          <label class="visually-hidden" for="answer-input">Your response</label>
+          <textarea id="answer-input" name="description" rows="4" maxlength="500" placeholder="A word, a phrase, or a short description" aria-describedby="session-note character-count" required disabled></textarea>
+          <div class="form-footer">
+            <span class="character-count" id="character-count">0 / 500</span>
+            <div class="response-actions">
+              <button class="action-button" id="cancel-button" type="button" hidden>Cancel</button>
+              <button class="submit-button" id="submit-button" type="submit" disabled>Submit</button>
+            </div>
+          </div>
+        </form>
+        <p class="form-note" id="session-note">Your response is public. You can edit or delete it during this browser session, even if you refresh. Once the session ends, your response stays public and you lose access to edit or delete it.</p>
+        <p class="response-message" id="response-message" role="status"></p>
+      </section>
+
+      <section class="cloud-card" aria-labelledby="cloud-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="cloud-heading">Live word cloud</h2>
+          </div>
+          <span class="cloud-caption">Bigger words appear in more responses</span>
+        </div>
+        <div id="word-cloud" class="word-cloud" role="list" aria-label="Word cloud of responses">
+          <p class="empty-state" role="listitem">Loading the word cloud…</p>
+        </div>
+      </section>
+
+      <section class="answers-section" aria-labelledby="answers-heading">
+        <div class="section-heading answers-heading">
+          <div>
+            <h2 id="answers-heading">Responses from everyone</h2>
+          </div>
+        </div>
+        <div id="answer-list" class="answer-list">
+          <p class="empty-state">Loading responses…</p>
+        </div>
+      </section>
+
+    </main>
+    <noscript><p class="empty-state">Enable JavaScript to read and submit responses.</p></noscript>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
