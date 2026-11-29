@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f1e8">
+    <meta name="theme-color" content="#15121b">
     <meta name="description" content="A shared survey with a live word cloud.">
     <title>Word Commons</title>
-    <link rel="stylesheet" href="./styles.css?v=2">
+    <link rel="stylesheet" href="./styles.css?v=3">
   </head>
   <body>
     <main class="page-shell">
@@ -35,7 +35,7 @@
           </div>
         </div>
         <form id="answer-form">
-          <label class="answer-label" for="answer-input">Enter words or short phrases, one per line or separated by commas.</label>
+          <label class="answer-label" for="answer-input">Enter one concept per line. Use spaces within a phrase.</label>
           <textarea id="answer-input" name="description" rows="4" maxlength="500" aria-describedby="session-note character-count" required disabled></textarea>
           <div class="form-footer">
             <span class="character-count" id="character-count">0 / 500</span>
@@ -54,7 +54,7 @@
           <div>
             <h2 id="cloud-heading">Live word cloud</h2>
           </div>
-          <span class="cloud-caption">Bigger words appear in more responses</span>
+          <span class="cloud-caption">Larger concepts appear in more responses</span>
         </div>
         <div id="word-cloud" class="word-cloud" role="list" aria-label="Word cloud of responses">
           <p class="empty-state" role="listitem">Loading the word cloud…</p>
@@ -63,6 +63,6 @@
 
     </main>
     <noscript><p class="empty-state">Enable JavaScript to read and submit responses.</p></noscript>
-    <script type="module" src="./app.js?v=2"></script>
+    <script type="module" src="./app.js?v=3"></script>
   </body>
 </html>

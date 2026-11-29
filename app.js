@@ -1,4 +1,4 @@
-import { appConfig } from "./app-config.js?v=2";
+import { appConfig } from "./app-config.js?v=3";
 
 const MAX_LENGTH = 500;
 const STOP_WORDS = new Set([
@@ -13,7 +13,7 @@ const STOP_WORDS = new Set([
   "which", "while", "who", "whom", "why", "will", "with", "would", "you", "your", "yours", "yourself", "yourselves",
   "word", "means", "mean", "meaning", "i'm", "it's", "that's", "don't", "can't", "you're", "we're", "they're"
 ]);
-const PALETTE = ["#1f684f", "#974f34", "#596c98", "#805c1b", "#72598f", "#286b6a"];
+const PALETTE = ["#d6b9ff", "#ffb5cc", "#a8dbd3", "#f5cc9b", "#b8caff", "#ddc6e1"];
 
 const elements = Object.fromEntries([
   "word-prompt",
@@ -28,7 +28,8 @@ const submit = elements["submit-button"];
 const edit = elements["edit-button"];
 const cancel = elements["cancel-button"];
 const deleteButton = elements["delete-button"];
-const ignoredWords = new Set([...STOP_WORDS, ...wordsIn(appConfig.word)]);
+const promptConcept = normalizeConcept(appConfig.word);
+const ignoredConcepts = new Set([...STOP_WORDS, ...promptConcept.split(" "), promptConcept, ""]);
 
 let answers = new Map();
 let answersLoaded = false;
@@ -155,24 +156,23 @@ function renderForm() {
   submit.textContent = pending === "Saving…" ? pending : editing ? "Save changes" : "Submit";
 }
 
-function wordsIn(text) {
-  return text.normalize("NFKC").toLowerCase().replaceAll("’", "'")
-    .match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu) ?? [];
+function normalizeConcept(text) {
+  return text.normalize("NFKC").toLowerCase().replaceAll("’", "'").trim().replace(/\s+/g, " ");
 }
 
 function renderCloud() {
   const cloud = elements["word-cloud"];
   const counts = new Map();
   for (const answer of answers.values()) {
-    const terms = new Set(wordsIn(answer.text));
+    const terms = new Set(answer.text.split(/[\r\n]+/).map(normalizeConcept));
     for (const term of terms) {
-      if (!ignoredWords.has(term) && /\p{L}/u.test(term)) {
+      if (!ignoredConcepts.has(term)) {
         counts.set(term, (counts.get(term) ?? 0) + 1);
       }
     }
   }
   if (!counts.size) {
-    showCloudMessage(answers.size ? "No words to show yet." : "The cloud will take shape as people respond.");
+    showCloudMessage(answers.size ? "No concepts to show yet." : "The cloud will take shape as people respond.");
     return;
   }
   const entries = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
