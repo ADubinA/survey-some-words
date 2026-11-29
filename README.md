@@ -1,6 +1,6 @@
 # Word Commons
 
-Word Commons is a self-paced, mobile-friendly survey. Everyone can read the responses and live word cloud from the same public link. Each browser session can submit one response. Refreshing preserves access to edit or delete it during that session.
+Word Commons is a self-paced, mobile-friendly survey with a live word cloud. Each browser session can submit several words or short phrases in one response. Refreshing preserves access to edit or delete it during that session.
 
 ## Set up Firebase Spark
 
@@ -13,9 +13,9 @@ The rules allow public reads at `answers/{surveyKey}`. Writes at `answers/{surve
 
 ## Configure the prompt
 
-Set `word`, `prompt`, and `surveyKey` in `app-config.js`. The default is **Trust** with the question “What does trust mean to you?” Keep the same key to retain responses for that prompt. Choose a new key when starting a new survey.
+Set `prompt` in `app-config.js` to change the question and `word` to set which terms the cloud should skip. The current prompt is “What are your kinks and desires?” and uses the `kinks-and-desires` key. Keep the same key to retain responses for that prompt. Choose a new key when starting a new survey.
 
-The cloud excludes the prompt word and common English words. Each term counts once per response, and the list preserves the full response text.
+The cloud excludes common English words. Each term counts once per response. The page shows the cloud and the visitor’s own full response. The raw responses remain publicly readable in Firebase.
 
 ## Publish on GitHub Pages
 
@@ -29,7 +29,7 @@ Firebase Spark allows up to 100 simultaneous Realtime Database connections. Visi
 
 ## Verify the published survey
 
-1. Open the Pages URL on a phone and in a separate browser profile. Submit from the phone. Wait for **Saved** and verify that both clouds and response lists update without refreshing.
+1. Open the Pages URL on a phone and in a separate browser profile. Submit several words from the phone. Wait for **Saved** and verify that both clouds update without refreshing.
 2. Refresh the submitting tab. Confirm it still shows **Edit** and **Delete my response**. Start an edit and submit from the other profile. Confirm the draft stays intact. Save the edit and confirm both screens update.
 3. In Firebase's **Rules Playground**, simulate a delete at `/answers/{surveyKey}/{firstUid}` with authentication enabled and the second visitor's UID. Use the two anonymous users created during the check and confirm that Firebase denies the delete. This simulation leaves the response in place.
 4. Choose **Delete my response** in the submitting tab. Wait for **Deleted**, confirm the response disappears from both screens, and check that the submitting tab offers **Submit** again.

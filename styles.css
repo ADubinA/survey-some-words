@@ -23,32 +23,25 @@ body {
 button, textarea { font: inherit; }
 [hidden] { display: none !important; }
 .page-shell { width: min(100% - 32px, 880px); margin: 0 auto; padding: 24px 0 48px; }
-.site-header, .brand, .word-card-top, .section-heading, .form-footer { display: flex; align-items: center; justify-content: space-between; }
+.site-header, .brand, .section-heading, .form-footer { display: flex; align-items: center; justify-content: space-between; }
 .site-header { margin-bottom: 38px; }
 .brand { justify-content: flex-start; gap: 10px; color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: -0.03em; }
 .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--green); color: white; font: 800 17px "Manrope", sans-serif; }
 .live-indicator { color: var(--muted); font-size: 13px; }
-.intro { max-width: 700px; margin-bottom: 34px; }
-.eyebrow { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 0.13em; line-height: 1.4; text-transform: uppercase; }
 h1, h2, p { margin-top: 0; }
 h1, h2 { font-family: "Manrope", "DM Sans", sans-serif; letter-spacing: -0.045em; }
-h1 { max-width: 700px; margin-bottom: 14px; font-size: clamp(36px, 7vw, 62px); line-height: 1.04; }
-.intro-copy { max-width: 600px; margin-bottom: 0; color: #536159; font-size: 17px; line-height: 1.65; }
+h1 { max-width: 700px; margin-bottom: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; overflow-wrap: anywhere; }
 .word-card, .contribute-card, .cloud-card { border: 1px solid rgba(203, 214, 201, 0.9); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
 .word-card { margin-bottom: 18px; padding: 22px 26px 24px; background: linear-gradient(115deg, rgba(225, 238, 227, 0.8), rgba(255, 254, 250, 0.94) 72%), var(--surface); }
-.word-card-top { align-items: flex-start; gap: 16px; }
-.response-count { flex: none; color: var(--muted); font-size: 12px; }
-.word-card h2 { margin: 3px 0 2px; font-size: clamp(30px, 5vw, 43px); line-height: 1.15; overflow-wrap: anywhere; }
-.word-prompt { margin: 8px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
 .contribute-card, .cloud-card { margin-bottom: 18px; padding: 24px 26px; }
 .section-heading { align-items: flex-start; gap: 16px; margin-bottom: 18px; }
 .section-heading h2 { margin: 0; font-size: clamp(20px, 3.5vw, 25px); line-height: 1.25; }
 .response-status, .cloud-caption { flex: none; margin-top: 3px; color: var(--muted); font-size: 0.875rem; }
 .response-status.ready { color: var(--green); }
 .response-status.error { color: #a44a36; }
+.answer-label { display: block; margin-bottom: 8px; color: var(--muted); line-height: 1.5; }
 textarea { display: block; width: 100%; min-height: 100px; resize: vertical; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; outline: none; background: #fff; color: var(--ink); font-size: 1rem; line-height: 1.55; transition: border-color 150ms ease, box-shadow 150ms ease; }
 textarea:focus { border-color: #5d9b7d; box-shadow: 0 0 0 3px rgba(31, 104, 79, 0.12); }
-textarea::placeholder { color: var(--muted); }
 textarea:disabled { background: #f7f7f2; cursor: not-allowed; }
 .form-footer { gap: 12px; margin-top: 12px; }
 .character-count, .form-note { color: var(--muted); font-size: 0.875rem; }
@@ -63,26 +56,17 @@ button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 .response-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .form-footer .response-actions { justify-content: flex-end; }
-.saved-text, .answer-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-.saved-text { margin-bottom: 12px; line-height: 1.6; }
+.saved-text { margin-bottom: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .response-message { margin: 12px 0 0; color: var(--green-dark); font-size: 0.875rem; line-height: 1.5; }
 .response-message:empty { margin: 0; }
 .response-message.error { color: #8e382b; }
 .word-cloud { display: flex; min-height: 172px; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 5px 14px; overflow: hidden; padding: 18px 12px; border-radius: 15px; background: radial-gradient(circle at 50% 45%, rgba(235, 243, 230, 0.9), rgba(248, 248, 241, 0.4) 65%), #f7f8f2; }
 .cloud-term { display: inline-block; max-width: 100%; overflow-wrap: anywhere; color: var(--term-color, var(--green)); font-family: "Manrope", sans-serif; font-size: var(--term-size, 16px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.3; animation: arrive 300ms ease both; }
 .empty-state { max-width: 390px; margin: 0 auto; color: var(--muted); font-size: 0.875rem; line-height: 1.5; text-align: center; }
-.answers-section { padding: 16px 2px 0; }
-.answers-heading { align-items: flex-end; margin-bottom: 12px; }
-.answer-list { display: grid; gap: 10px; }
-.answer-item { padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 254, 250, 0.78); color: #34443a; font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; animation: arrive 250ms ease both; }
-.answer-item-meta { display: block; margin-top: 8px; color: var(--muted); font-size: 0.8125rem; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 620px) {
   .page-shell { width: min(100% - 24px, 520px); padding-top: 16px; }
   .site-header { margin-bottom: 24px; }
-  .intro { margin-bottom: 20px; }
-  .intro-copy { font-size: 1rem; }
   .word-card, .contribute-card, .cloud-card { border-radius: 18px; padding: 19px 17px; }
   .section-heading { gap: 10px; }
   .response-status, .cloud-caption { max-width: 110px; text-align: right; line-height: 1.4; white-space: normal; }

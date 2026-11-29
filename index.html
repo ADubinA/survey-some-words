@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f1e8">
-    <meta name="description" content="A shared word-meaning survey with live responses.">
+    <meta name="description" content="A shared survey with a live word cloud.">
     <title>Word Commons</title>
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=2">
   </head>
   <body>
     <main class="page-shell">
@@ -18,18 +18,8 @@
         <span class="live-indicator">Shared survey</span>
       </header>
 
-      <section class="intro">
-        <h1 id="page-title">Word Commons</h1>
-        <p id="page-description" class="intro-copy">Share what a word means to you and see what others say.</p>
-      </section>
-
-      <section class="word-card" aria-labelledby="word-label">
-        <div class="word-card-top">
-          <span class="eyebrow">The word we’re exploring</span>
-          <span class="response-count" id="response-count"></span>
-        </div>
-        <h2 id="word-label">Loading…</h2>
-        <p id="word-prompt" class="word-prompt"></p>
+      <section class="word-card" aria-labelledby="word-prompt">
+        <h1 id="word-prompt"></h1>
       </section>
 
       <section class="contribute-card" aria-labelledby="contribute-heading">
@@ -45,8 +35,8 @@
           </div>
         </div>
         <form id="answer-form">
-          <label class="visually-hidden" for="answer-input">Your response</label>
-          <textarea id="answer-input" name="description" rows="4" maxlength="500" placeholder="A word, a phrase, or a short description" aria-describedby="session-note character-count" required disabled></textarea>
+          <label class="answer-label" for="answer-input">Enter words or short phrases, one per line or separated by commas.</label>
+          <textarea id="answer-input" name="description" rows="4" maxlength="500" aria-describedby="session-note character-count" required disabled></textarea>
           <div class="form-footer">
             <span class="character-count" id="character-count">0 / 500</span>
             <div class="response-actions">
@@ -71,19 +61,8 @@
         </div>
       </section>
 
-      <section class="answers-section" aria-labelledby="answers-heading">
-        <div class="section-heading answers-heading">
-          <div>
-            <h2 id="answers-heading">Responses from everyone</h2>
-          </div>
-        </div>
-        <div id="answer-list" class="answer-list">
-          <p class="empty-state">Loading responses…</p>
-        </div>
-      </section>
-
     </main>
     <noscript><p class="empty-state">Enable JavaScript to read and submit responses.</p></noscript>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=2"></script>
   </body>
 </html>

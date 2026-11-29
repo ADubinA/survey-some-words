@@ -1,4 +1,4 @@
-import { appConfig } from "./app-config.js";
+import { appConfig } from "./app-config.js?v=2";
 
 const MAX_LENGTH = 500;
 const STOP_WORDS = new Set([
@@ -16,10 +16,10 @@ const STOP_WORDS = new Set([
 const PALETTE = ["#1f684f", "#974f34", "#596c98", "#805c1b", "#72598f", "#286b6a"];
 
 const elements = Object.fromEntries([
-  "page-title", "page-description", "word-label", "word-prompt", "response-count",
+  "word-prompt",
   "response-status", "saved-answer", "saved-text", "edit-button", "delete-button",
   "answer-form", "answer-input", "character-count", "cancel-button", "submit-button",
-  "response-message", "word-cloud", "answer-list"
+  "response-message", "word-cloud"
 ].map(id => [id, document.getElementById(id)]));
 
 const form = elements["answer-form"];
@@ -29,7 +29,6 @@ const edit = elements["edit-button"];
 const cancel = elements["cancel-button"];
 const deleteButton = elements["delete-button"];
 const ignoredWords = new Set([...STOP_WORDS, ...wordsIn(appConfig.word)]);
-const formatDate = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
 let answers = new Map();
 let answersLoaded = false;
@@ -43,9 +42,6 @@ let editing = false;
 let pending = "";
 
 document.title = appConfig.title;
-elements["page-title"].textContent = appConfig.title;
-elements["page-description"].textContent = appConfig.description;
-elements["word-label"].textContent = appConfig.word;
 elements["word-prompt"].textContent = appConfig.prompt;
 input.maxLength = MAX_LENGTH;
 
@@ -159,36 +155,6 @@ function renderForm() {
   submit.textContent = pending === "Saving…" ? pending : editing ? "Save changes" : "Submit";
 }
 
-function renderAnswers() {
-  const list = elements["answer-list"];
-  const count = answers.size;
-  elements["response-count"].textContent = count + (count === 1 ? " response" : " responses");
-  if (!count) {
-    showEmpty(list, "No responses yet. Add the first one.");
-    return;
-  }
-  const ordered = [...answers.values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  const items = document.createDocumentFragment();
-  for (const answer of ordered) {
-    const item = document.createElement("article");
-    item.className = "answer-item";
-    const body = document.createElement("span");
-    body.className = "answer-text";
-    body.textContent = answer.text;
-    item.append(body);
-    const date = new Date(answer.createdAt);
-    if (typeof answer.createdAt === "number" && Number.isFinite(date.getTime())) {
-      const time = document.createElement("time");
-      time.className = "answer-item-meta";
-      time.dateTime = date.toISOString();
-      time.textContent = formatDate.format(date);
-      item.append(time);
-    }
-    items.append(item);
-  }
-  list.replaceChildren(items);
-}
-
 function wordsIn(text) {
   return text.normalize("NFKC").toLowerCase().replaceAll("’", "'")
     .match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu) ?? [];
@@ -206,7 +172,7 @@ function renderCloud() {
     }
   }
   if (!counts.size) {
-    showEmpty(cloud, answers.size ? "No words to show yet." : "The cloud will take shape as people respond.");
+    showCloudMessage(answers.size ? "No words to show yet." : "The cloud will take shape as people respond.");
     return;
   }
   const entries = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -228,12 +194,12 @@ function renderCloud() {
   cloud.replaceChildren(terms);
 }
 
-function showEmpty(container, message) {
+function showCloudMessage(message) {
   const item = document.createElement("p");
   item.className = "empty-state";
   item.textContent = message;
-  if (container === elements["word-cloud"]) item.setAttribute("role", "listitem");
-  container.replaceChildren(item);
+  item.setAttribute("role", "listitem");
+  elements["word-cloud"].replaceChildren(item);
 }
 
 function setStatus(text, kind = "") {
@@ -251,8 +217,7 @@ function setMessage(text, error = false) {
 function showUnavailable(message) {
   readFailed = true;
   setStatus("Responses unavailable", "error");
-  showEmpty(elements["word-cloud"], message);
-  showEmpty(elements["answer-list"], "Responses are unavailable.");
+  showCloudMessage(message);
   renderForm();
 }
 
@@ -292,7 +257,6 @@ async function initializeFirebase() {
       answers = new Map(records.filter(([, answer]) => typeof answer?.text === "string"));
       answersLoaded = true;
       renderCloud();
-      renderAnswers();
       renderForm();
       updateConnectionStatus();
     }, error => {
