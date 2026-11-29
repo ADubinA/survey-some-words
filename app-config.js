@@ -7,10 +7,12 @@ export const appConfig = {
   word: "Trust",
   prompt: "What does trust mean to you?",
   firebase: {
-    apiKey: "PASTE_FROM_FIREBASE",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    databaseURL: "https://YOUR_DATABASE.REGION.firebasedatabase.app",
-    projectId: "YOUR_PROJECT_ID",
-    appId: "PASTE_FROM_FIREBASE"
+    apiKey: "AIzaSyDHiVxxNS8O9H4wdiJc1abC9wRIrgg8XY8",
+    authDomain: "kinky-44c07.firebaseapp.com",
+    projectId: "kinky-44c07",
+    storageBucket: "kinky-44c07.firebasestorage.app",
+    messagingSenderId: "37820575913",
+    appId: "1:37820575913:web:f37c915e783880a5bab9b8",
+    databaseURL: "https://YOUR_DATABASE.REGION.firebasedatabase.app"
   }
 };
